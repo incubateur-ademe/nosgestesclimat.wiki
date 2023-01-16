@@ -67,10 +67,10 @@ Currently, the model and the website UI are available in:
 
 ## Architecture
 
-The model is written in [Publicodes](#TODO) inside the
+The model is written in [Publicodes](https://publi.codes) inside the
 [`data`](https://github.com/datagir/nosgestesclimat/tree/master/data) folder.
 The translations are stored in `data/translated-rules-<lang>.yaml`. A [subset
-of available mechanisms](#translate-rulesjs) are translated and stored in the
+of the rule's attributes](#translate-rulesjs) is translated and stored in the
 corresponding `data/translated-rules-<lang>.yaml` file.
 
 The personas translations are stored inside the
@@ -168,7 +168,9 @@ target languages, etc.... All available options can be shown by providing the
 
 This script allows to automatically translate the model's rules by using the DeepL API.
 
-The translated [_mécanismes_](https://publi.codes/docs/m%C3%A9canismes) are:
+Each YAML rule in the model has a set of attributes. Some are specific to [publicodes](https://publi.codes) (e.g. `titre`, `description`, `formule`), but most of the attributes that need to be translated are non-calculatory attributes, and some are specific to us (nosgestesclimat), e.g. `résumé` and `mosaïque`.
+
+The translated YAML attributes are:
 
 * `titre`
 * `description`
@@ -204,7 +206,7 @@ This allows to automatically detect missing translation and those which are not
 up to date.
 
 At the end to compile the JSON file parsed by the website's engine, the script
-[`rulesToJSON.js`](#rulestojsonjs) will override the _mécanismes_ of the model
+[`rulesToJSON.js`](#rulestojsonjs) will override the YAML attributes of some of the rules of the model
 by the ones present in the corresponding `translated-rules-<lang>.yaml` file.
 
 ### `check-translation.js`
@@ -235,7 +237,7 @@ It generates `public/co2-<lang>.json` files.
 
 This script allows to automatically translate the personas by using the DeepL API.
 
-The translated [_mécanismes_](https://publi.codes/docs/m%C3%A9canismes) are:
+The translated YAML attributes are:
 
 * `nom`
 * `description`
@@ -270,7 +272,7 @@ This allows to automatically detect missing translation and those which are not
 up to date.
 
 At the end to compile the JSON file used by the website, the script
-[`personasToJSON.js`](#personastojsonjs) will override the _mécanismes_ of the
+[`personasToJSON.js`](#personastojsonjs) will override the attributes of the
 `personas/personas-fr.yaml` by the ones present in the corresponding
 `translated-rules-<lang>.yaml` file.
 
