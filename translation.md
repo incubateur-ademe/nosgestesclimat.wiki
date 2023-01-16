@@ -95,7 +95,7 @@ hand directly in the corresponding `./data/translated-rules-<lang>.yaml` file
 translation and to verify the `git diff` to be sure nothing has been overridden
 by error.**
 
-> Note: make sure to provide a `titre` field for each new rule.
+> Note: make sure to provide a `titre` field for each new rule. The base rules are written in French, and identified by their keys (e.g. `transport . empreinte`), which will be translated through the `titre` attribute (e.g. `Footprint of the transport sector`)
 
 ### Modification of the `./personas` files
 
