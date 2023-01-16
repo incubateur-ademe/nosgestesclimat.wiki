@@ -91,9 +91,11 @@ Once the translations generated you have the possibility to correct them by
 hand directly in the corresponding `./data/translated-rules-<lang>.yaml` file
 -- see the [dedicated section](#improving-an-existing-translation).
 
-**Before pushing any modifications, take the time to review the generated
+**⚠️ Before pushing any modifications, take the time to review the generated
 translation and to verify the `git diff` to be sure nothing has been overridden
 by error.**
+
+For instance, if a text block (say the `description` attribute) is comprised of comprised of two paragraphs, one of them could have been reviewed and modified by a native speaker, changing the automatic translation. Adding a 3rd paragraph in the base language, then translating it again would **override** the hand-translated paragraph. [This issue is known](https://github.com/datagir/nosgestesclimat-site/issues/775) and being worked on :) 
 
 > Note: make sure to provide a `titre` field for each new rule. The base rules are written in French, and identified by their keys (e.g. `transport . empreinte`), which will be translated through the `titre` attribute (e.g. `Footprint of the transport sector`)
 
