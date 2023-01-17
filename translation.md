@@ -67,10 +67,10 @@ Currently, the model and the website UI are available in:
 
 ## Architecture
 
-The model is written in [Publicodes](https://publi.codes) inside the
+The model is written in [Publicodes](#TODO) inside the
 [`data`](https://github.com/datagir/nosgestesclimat/tree/master/data) folder.
 The translations are stored in `data/translated-rules-<lang>.yaml`. A [subset
-of the rule's attributes](#translate-rulesjs) is translated and stored in the
+of available mechanisms](#translate-rulesjs) are translated and stored in the
 corresponding `data/translated-rules-<lang>.yaml` file.
 
 The personas translations are stored inside the
@@ -91,13 +91,11 @@ Once the translations generated you have the possibility to correct them by
 hand directly in the corresponding `./data/translated-rules-<lang>.yaml` file
 -- see the [dedicated section](#improving-an-existing-translation).
 
-**⚠️ Before pushing any modifications, take the time to review the generated
+**Before pushing any modifications, take the time to review the generated
 translation and to verify the `git diff` to be sure nothing has been overridden
 by error.**
 
-For instance, if a text block (say the `description` attribute) is comprised of comprised of two paragraphs, one of them could have been reviewed and modified by a native speaker, changing the automatic translation. Adding a 3rd paragraph in the base language, then translating it again would **override** the hand-translated paragraph. [This issue is known](https://github.com/datagir/nosgestesclimat-site/issues/775) and being worked on :) 
-
-> Note: make sure to provide a `titre` field for each new rule. The base rules are written in French, and identified by their keys (e.g. `transport . empreinte`), which will be translated through the `titre` attribute (e.g. `Footprint of the transport sector`)
+> Note: make sure to provide a `titre` field for each new rule.
 
 ### Modification of the `./personas` files
 
@@ -170,9 +168,7 @@ target languages, etc.... All available options can be shown by providing the
 
 This script allows to automatically translate the model's rules by using the DeepL API.
 
-Each YAML rule in the model has a set of attributes. Some are specific to [publicodes](https://publi.codes) (e.g. `titre`, `description`, `formule`), but most of the attributes that need to be translated are non-calculatory attributes, and some are specific to us (nosgestesclimat), e.g. `résumé` and `mosaïque`.
-
-The translated YAML attributes are:
+The translated [_mécanismes_](https://publi.codes/docs/m%C3%A9canismes) are:
 
 * `titre`
 * `description`
@@ -208,7 +204,7 @@ This allows to automatically detect missing translation and those which are not
 up to date.
 
 At the end to compile the JSON file parsed by the website's engine, the script
-[`rulesToJSON.js`](#rulestojsonjs) will override the YAML attributes of some of the rules of the model
+[`rulesToJSON.js`](#rulestojsonjs) will override the _mécanismes_ of the model
 by the ones present in the corresponding `translated-rules-<lang>.yaml` file.
 
 ### `check-translation.js`
@@ -239,7 +235,7 @@ It generates `public/co2-<lang>.json` files.
 
 This script allows to automatically translate the personas by using the DeepL API.
 
-The translated YAML attributes are:
+The translated [_mécanismes_](https://publi.codes/docs/m%C3%A9canismes) are:
 
 * `nom`
 * `description`
@@ -274,7 +270,7 @@ This allows to automatically detect missing translation and those which are not
 up to date.
 
 At the end to compile the JSON file used by the website, the script
-[`personasToJSON.js`](#personastojsonjs) will override the attributes of the
+[`personasToJSON.js`](#personastojsonjs) will override the _mécanismes_ of the
 `personas/personas-fr.yaml` by the ones present in the corresponding
 `translated-rules-<lang>.yaml` file.
 
